@@ -1,0 +1,12 @@
+[component]
+name = "SigmaOS-wdctl"
+description = "wdctl(8)-compatible hardware watchdog status tool (util-linux port)"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+
+[contract]
+provides = ["sigmaos-wdctl"]
+depends_on = []
+
+[maturity]
+status = "implemented"

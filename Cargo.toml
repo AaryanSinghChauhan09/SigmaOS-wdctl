@@ -1,0 +1,24 @@
+[package]
+name = "sigmaos-wdctl"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["SigmaOS Contributors"]
+description = "wdctl(8)-compatible hardware watchdog status tool (util-linux port)"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-wdctl"
+license = "GPL-3.0-or-later"
+keywords = ["sigmaos", "os", "watchdog", "wdctl"]
+categories = ["os"]
+publish = false
+
+[dependencies]
+libc = "0.2"
+
+[lib]
+name = "sigmaos_wdctl"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "sigmaos-wdctl"
+path = "src/main.rs"
