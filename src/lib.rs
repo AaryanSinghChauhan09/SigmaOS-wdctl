@@ -130,6 +130,8 @@ pub fn strtos32_or_err(s: &[u8], errmesg: &str) -> i32 {
         Err(_) => errx(1, &m),
     };
     let mut end: *mut libc::c_char = std::ptr::null_mut();
+    // SAFETY: thread-local errno.
+    unsafe { *libc::__errno_location() = 0 };
     // SAFETY: strtoll on NUL-terminated input.
     let v = unsafe { libc::strtoll(c.as_ptr(), &mut end, 10) };
     let e = errno_now();
