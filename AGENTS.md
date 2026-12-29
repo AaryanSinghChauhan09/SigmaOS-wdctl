@@ -1,4 +1,4 @@
-# AGENTS.md — wdctl
+# AGENTS.md — SigmaOS-wdctl
 
 ## Build & Test
 

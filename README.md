@@ -1,4 +1,4 @@
-# SigmaOS-wdctl
+# SigmaOS-SigmaOS-wdctl
 
 `wdctl(8)`-compatible hardware watchdog status tool — a faithful Rust
 port of util-linux 2.41.3 `sys-utils/wdctl.c`.
