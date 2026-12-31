@@ -21,3 +21,8 @@ cargo fmt --check
 ## Component notes
 
 - wdctl(8)-compatible hardware watchdog status tool (util-linux port)
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-wdctl-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
+- Also load `.agents/skills/sigmaos-debian-mint-parity/SKILL.md`, `.agents/skills/sigmaos-testing-and-verification/SKILL.md`, and `.agents/skills/sigmaos-docs-wiki-and-security/SKILL.md`.
