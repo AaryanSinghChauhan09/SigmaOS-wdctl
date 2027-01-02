@@ -1,6 +1,7 @@
 ## SigmaOS-wdctl
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-wdctl — Development Plan
 - [wdctl_Wiki](wdctl_Wiki.md) — SigmaOS-wdctl Component Wiki
 
 ## Fleet
