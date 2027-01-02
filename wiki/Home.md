@@ -1,18 +1,50 @@
 # SigmaOS-wdctl
 
-wdctl(8)-compatible hardware watchdog status tool: identity/options/status/bootstatus/timeouts via WDIOC_* ioctls + /sys/dev/char backend, flags table (libsmartcols), -s/-p/-g watchdog configuration with magic-close disarm (util-linux wdctl port)
+wdctl(8)-compatible hardware watchdog status tool (util-linux port)
 
-## Overview
-
-`SigmaOS-wdctl` — wdctl(8)-compatible hardware watchdog status tool: identity/options/status/bootstatus/timeouts via WDIOC_* ioctls + /sys/dev/char backend, flags table (libsmartcols), -s/-p/-g watchdog configuration with magic-close disarm (util-linux wdctl port). It follows the fleet-wide
-engineering principles: single responsibility, fail-fast errors, secure
-defaults, AAA-tested code, and SigmaOS identity only.
+**Status:** implemented · GPL-3.0-or-later
 
 ## Component Contract
 
-See `COMPONENT.toml` for the machine-readable contract (`provides`,
-`depends_on`, maturity). See `AGENTS.md` for agent/contributor rules.
+- **Provides:** `sigmaos-wdctl`
+- **Depends on:** none declared
+
+## Overview
+
+`wdctl(8)`-compatible hardware watchdog status tool — a faithful Rust
+port of util-linux 2.41.3 `sys-utils/wdctl.c`.
+
+## Features
+
+- Watchdog identity, firmware version, options, status, boot status,
+  timeout, timeleft and pretimeout reporting.
+- Flags table via libsmartcols (FLAG/DESCRIPTION/STATUS/BOOT-STATUS/
+  DEVICE columns, raw mode, no-headings, `-o` column selection).
+- One-line `NAME="value"` output (`-O`), flag filtering (`-f`/`-F`),
+  identity/timeout suppression (`-I`/`-T`/`-x`).
+- Sysfs (`/sys/dev/char/<maj>:<min>`) and ioctl (`WDIOC_*`) backends
+  with the same precedence rules as upstream.
+- Watchdog configuration: `-s`/`--settimeout`, `-p`/`--setpretimeout`,
+  `-g`/`--setpregovernor` (magic-close 'V' disarm semantics).
+
+## Usage
+
+```sh
+sigmaos-wdctl [options] [<device> ...]
+sigmaos-wdctl --list-free? # see --help
+```
+
+## Verification
+
+Differential-tested against util-linux 2.41.3 `wdctl`: 130+
+invocations byte-identical (stdout, stderr, exit code), covering
+`/dev/null` ENOTTY paths, missing devices, getopt_long edges,
+`POSIXLY_CORRECT`, `/dev/full` write errors, flag/column parsing
+quirks and mutual exclusion.
 
 ## See Also
 
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector and registry
+- [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-wdctl)
+- [README](../README.md) · [AGENTS](../AGENTS.md) · [COMPONENT.toml](../COMPONENT.toml)
+- [SigmaOS Fleet Registry](https://github.com/AaryanSinghChauhan09/SigmaOS)
+- [SigmaOS Documentation](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)

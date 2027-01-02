@@ -1,0 +1,1 @@
+**SigmaOS-wdctl** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-wdctl) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-wdctl/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
